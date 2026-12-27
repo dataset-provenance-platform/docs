@@ -1,0 +1,41 @@
+{
+  "code": [
+    ["FR-001a", "FR-010", "`api/app/modules/accounts`, `api/app/core/http.py`, `web/src/features/session`"],
+    ["FR-011a", "FR-018", "`api/app/modules/identity`, `api/app/core/text.py`, `web/src/features/admin/identity-lookup.tsx`"],
+    ["FR-019", "FR-029", "`api/app/modules/datasets`, `web/src/features/datasets`"],
+    ["FR-030", "FR-036", "`api/app/modules/duplicates`, `api/app/modules/datasets/fingerprint.py`"],
+    ["FR-037", "FR-043", "`api/app/modules/catalog`, `web/src/features/catalog`"],
+    ["FR-044", "FR-051", "`api/app/modules/licenses`, `web/src/features/admin/license-templates.tsx`"],
+    ["FR-052", "FR-067", "`api/app/modules/requests`, `web/src/features/requests`"],
+    ["FR-068", "FR-075", "`contracts/contracts`, `api/app/modules/provenance`, `web/src/features/provenance`"],
+    ["FR-076a", "FR-076c", "`api/app/modules/audit`, `api/migrations`"],
+    ["FR-077a", "FR-086", "`api/app/modules/jobs`, `web/src/features/jobs`"],
+    ["FR-087", "FR-093", "`federated-learning/node_agent`, `federated-learning/training`"],
+    ["FR-094", "FR-101", "`federated-learning/aggregation`, `federated-learning/node_agent/fl_worker.py`"],
+    ["FR-102", "FR-104", "`api/app/modules/results`, `web/src/features/jobs/job-results.tsx`"],
+    ["FR-105", "FR-107", "`api/app/modules/evaluation`, `federated-learning/evaluator`, `web/src/features/admin/evaluation.tsx`"],
+    ["FR-108", "FR-110", "`api/app/modules/notifications`, `web/src/features/session/notifications.tsx`"],
+    ["FR-111", "FR-118", "`api/app/modules/admin`, `api/app/modules/nodes`, `web/src/features/admin`"],
+    ["UI-1", "UI-10", "`web/src`"],
+    ["CI-1", "CI-5", "`api/app/integrations`, `web/src/proxy.ts`"],
+    ["SI-1", "SI-7", "`api/deploy/compose.yaml`"]
+  ],
+  "checks": {
+    "FR-110": "Inspection: notifications are database rows only. No component contains an email or SMS client.",
+    "SI-1": "Inspection: Compose runs PostgreSQL 16. Only `api`, `worker` and `migrate` receive its password and share its network.",
+    "SI-7": "All browser tests passed in current Chrome and in Playwright's Firefox on 27 December 2026. Edge uses the same engine as Chrome and was not run itself.",
+    "UI-5": "Inspection: `components/ui/state.tsx` always prints the state name; colour only supports it.",
+    "NFR-SEC-006": "Inspection: `deploy/setup.py` creates all keys at random in `deploy/.env`, which Git ignores.",
+    "NFR-SEC-007": "Inspection: Compose publishes the web application on 127.0.0.1 only. The API README lists what a public deployment needs.",
+    "NFR-MNT-001": "The README of each repository describes its modules and settings.",
+    "NFR-MNT-005": "Automated tests cover each listed area. This table is the checklist.",
+    "NFR-PORT-002": "Inspection: addresses, keys, paths and limits come from the environment; see each `.env.example`.",
+    "INV-11": "Inspection: the templates and the prepared data cover one Amharic text-classification task.",
+    "DC-1": "Inspection: the contract has no payable function and no token.",
+    "DC-2": "Inspection: chain ID 31337 by default. Nothing in the repositories refers to the main network.",
+    "DC-4": "Inspection of `package.json` and `pyproject.toml`. The team chose Next.js.",
+    "DC-10": "Public or generated data only. The license of the public dataset still needs the advisor's confirmation: see change request 18.",
+    "DC-12": "Inspection of the direct dependencies. Two exceptions: see change request 19.",
+    "DC-13": "A planning constraint, not a software function."
+  }
+}
