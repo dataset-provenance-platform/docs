@@ -4,6 +4,8 @@ Documentation for the **Dataset Provenance & Licensing Platform**.
 
 ## Contents
 
+- [**Requirements coverage**](requirements-coverage.md): every SRS requirement with its code and its test or recorded check.
+- [**SRS change requests**](srs-change-requests.md): points where the implementation needed a decision, for the team to accept or reject.
 - **Project proposal** — the approved final-year project proposal.
 - **Software Requirements Specification (SRS)** — in progress.
 - **Software Design Specification (SDS)** — in progress.
@@ -11,6 +13,8 @@ Documentation for the **Dataset Provenance & Licensing Platform**.
 - **Meeting notes and decisions** — optional working records.
 
 The authoritative proposal is maintained in Google Docs; exported PDF/Word copies will be added here as the versions are finalized.
+
+`python3 scripts/coverage.py` rebuilds the coverage table from `requirements.json`, `coverage-notes.json` and the tests of the repositories beside this one. With `--check` it fails when a requirement has neither a test nor a recorded check.
 
 ## Project summary
 
